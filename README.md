@@ -1,26 +1,41 @@
-Project: Automated Software Lifecycle Management (ASLM)
-Objective: Architected a centralized Software Request and Approval ecosystem to eliminate "Shadow IT" and establish a CMMC-aligned control framework for software installations.
+# Automated Software Lifecycle Management
 
-Tech Stack: * Frontend: SharePoint Online (Communication Site)
+![SharePoint Online](https://img.shields.io/badge/SharePoint%20Online-0078D4?style=flat-square&logo=microsoftsharepoint&logoColor=white) ![Microsoft Lists](https://img.shields.io/badge/Microsoft%20Lists-0078D4?style=flat-square) ![Power Automate](https://img.shields.io/badge/Power%20Automate-0066FF?style=flat-square&logo=powerautomate&logoColor=white) ![Microsoft Forms](https://img.shields.io/badge/Microsoft%20Forms-008272?style=flat-square)
 
-Database: Microsoft Lists (Relational schema for Catalog vs. Request Logs)
+A central **software request and approval** system that stops shadow IT and sets up a CMMC-aligned control framework for software installs.
 
-Automation: Power Automate (Multi-stage Approval Engine)
+## Architecture
 
-Ingress: Microsoft Forms (Validated User Input)
+| Layer | Technology |
+|---|---|
+| **Front end** | SharePoint Online communication site |
+| **Data** | Microsoft Lists, with separate catalog and request-log lists |
+| **Automation** | Power Automate multi-stage approval engine |
+| **Intake** | Microsoft Forms with validated input |
 
-Key Features
-Tiered Service Catalog: Implemented a three-tier classification system (Standard, Pre-Approved, Restricted) to streamline IT operations and user expectations.
+```mermaid
+flowchart LR
+    A[Request<br/>Microsoft Forms] --> B{Risk tier}
+    B -->|Standard / Pre-approved| C[Auto-approve]
+    B -->|Restricted| D[Manager review] --> E[IT security review]
+    C --> F[(Request log)]
+    E --> F
+    E -->|Approved| G[(Software catalog<br/>updated automatically)]
+```
 
-Automated Governance: Engineered a multi-stage Power Automate flow that triggers Managerial and IT Security reviews based on risk-scoring logic.
+## Key features
 
-Closed-Loop Integration: Utilized a SharePoint 'Create Item' mechanism triggered by final approval outcomes to update the public-facing catalog in real-time.
+- **Tiered catalog:** *Standard*, *Pre-approved* and *Restricted* tiers set clear expectations and speed up routine requests
+- **Risk-based approvals:** restricted software goes through manager review and then IT security review
+- **Closed loop:** a final approval adds the title to the public catalog in real time
+- **Compliance first:** every non-standard install has a documented approval and business justification (CMMC access control)
 
-Compliance-First Design: Aligns with CMMC access control standards by ensuring every non-standard installation has a documented approval and business justification.
+## Business impact
 
-Business Impact
-Zero-Touch Documentation: Reduces manual administrative overhead for approved software by 100% through automated catalog updates.
+- No manual catalog maintenance for approved software
+- One source of truth that links every software asset to its request and manager sign-off
+- Unauthorized software is kept out by sending every request through one risk-aware pipeline
 
-Audit Readiness: Provides an immutable "Source of Truth" for security auditors, linking every software asset to an approved request and manager sign-off.
+---
 
-Enhanced Security Posture: Explicitly prevents unauthorized software from entering the environment by funneling all requests through a standardized, risk-aware pipeline.
+<sub>Built by <b>Alejandro (Alex) Cortez</b> · Founder &amp; Chief Solutions Architect, <a href="https://syntengrovision.com">Syntengro Vision</a> · San Diego, CA</sub>
